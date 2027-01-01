@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "이 데이터를 인용할 때 아래 정보를 사용해 주세요."
+title: "2026 부천 ESD 포럼 라운드테이블 공공데이터"
+type: dataset
+version: "1.0.0"
+date-released: "2027-01-01"
+license: CC-BY-4.0
+keywords: [지속가능발전교육, ESD, 라운드테이블, 숙의, 부천, 고교학점제]
+authors:
+  - name: "부천시지속가능발전협의회"

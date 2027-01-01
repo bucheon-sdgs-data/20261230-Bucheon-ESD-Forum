@@ -1,0 +1,516 @@
+{
+ "name": "bucheon-esd-forum-2026-roundtable",
+ "title": "2026 부천 ESD 포럼 라운드테이블 공공데이터",
+ "version": "1.0.0",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "resources": [
+  {
+   "name": "r00",
+   "path": "data/00_메타데이터.csv",
+   "description": "행사 정보와 처리 원칙",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "항목",
+      "type": "string",
+      "description": "핵심가치 또는 실천과제 이름"
+     },
+     {
+      "name": "내용",
+      "type": "string",
+      "description": "내용"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r01",
+   "path": "data/00_데이터사전.csv",
+   "description": "모든 파일의 항목 설명",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "파일",
+      "type": "string",
+      "description": ""
+     },
+     {
+      "name": "필드",
+      "type": "string",
+      "description": ""
+     },
+     {
+      "name": "자료형",
+      "type": "string",
+      "description": ""
+     },
+     {
+      "name": "설명",
+      "type": "string",
+      "description": ""
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r02",
+   "path": "data/01_테이블별_기록.csv",
+   "description": "테이블 1개가 1행. 질문, 고른 핵심가치와 실천과제, 결론",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "테이블번호",
+      "type": "string",
+      "description": "원탁 번호 T1~T12"
+     },
+     {
+      "name": "토론주제번호",
+      "type": "integer",
+      "description": "토론 주제 1~4"
+     },
+     {
+      "name": "토론주제",
+      "type": "string",
+      "description": "토론 주제 이름"
+     },
+     {
+      "name": "바탕발제",
+      "type": "string",
+      "description": "주제의 바탕이 된 발제"
+     },
+     {
+      "name": "질문번호",
+      "type": "integer",
+      "description": "토론 질문 번호 1~8"
+     },
+     {
+      "name": "토론질문",
+      "type": "string",
+      "description": "테이블에 주어진 질문"
+     },
+     {
+      "name": "핵심가치_1",
+      "type": "string",
+      "description": "고른 핵심가치(순위 아님)"
+     },
+     {
+      "name": "핵심가치_2",
+      "type": "string",
+      "description": "고른 핵심가치(순위 아님)"
+     },
+     {
+      "name": "핵심가치_기타",
+      "type": "string",
+      "description": "보기 밖에서 새로 적은 가치"
+     },
+     {
+      "name": "실천과제_1",
+      "type": "string",
+      "description": "고른 실천과제(순위 아님)"
+     },
+     {
+      "name": "실천과제_2",
+      "type": "string",
+      "description": "고른 실천과제(순위 아님). T6은 1개만 골라 빈칸"
+     },
+     {
+      "name": "결론",
+      "type": "string",
+      "description": "토론 질문에 대한 테이블의 답"
+     },
+     {
+      "name": "기억에남는말",
+      "type": "string",
+      "description": "테이블이 적은 기억에 남는 말. 없으면 빈칸"
+     },
+     {
+      "name": "참여자구성",
+      "type": "string",
+      "description": "참여자 구분과 인원"
+     },
+     {
+      "name": "참여자수",
+      "type": "integer",
+      "description": "퍼실리테이터를 포함한 인원. 주관 측 확정"
+     },
+     {
+      "name": "의견수",
+      "type": "integer",
+      "description": "02 파일에 실린 의견 수"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r03",
+   "path": "data/02_참여자의견.csv",
+   "description": "의견 1개가 1행. 발언자 이름 대신 구분과 번호",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "의견ID",
+      "type": "string",
+      "description": "테이블번호-줄번호. 의견이 아닌 줄 4개는 빠져 번호가 이어지지 않을 수 있음"
+     },
+     {
+      "name": "테이블번호",
+      "type": "string",
+      "description": "원탁 번호 T1~T12"
+     },
+     {
+      "name": "토론주제번호",
+      "type": "integer",
+      "description": "토론 주제 1~4"
+     },
+     {
+      "name": "질문번호",
+      "type": "integer",
+      "description": "토론 질문 번호 1~8"
+     },
+     {
+      "name": "발언자",
+      "type": "string",
+      "description": "구분과 번호. 번호는 그 테이블 안에서만 뜻이 있음"
+     },
+     {
+      "name": "발언자구분",
+      "type": "string",
+      "description": "청소년, 교사, 시민·학부모, 지속협위원, ESD관계자, ESD전문가, 퍼실리테이터, 미표기"
+     },
+     {
+      "name": "발언자_근거",
+      "type": "string",
+      "description": "발언자 표기를 정한 근거. 추정인 경우 적음"
+     },
+     {
+      "name": "의견",
+      "type": "string",
+      "description": "퍼실리테이터가 적은 의견. 오타와 띄어쓰기를 다듬음"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r04",
+   "path": "data/03_핵심가치_선택.csv",
+   "description": "테이블 × 핵심가치 6개 선택 여부",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "테이블번호",
+      "type": "string",
+      "description": "원탁 번호 T1~T12"
+     },
+     {
+      "name": "핵심가치",
+      "type": "string",
+      "description": "핵심가치 이름"
+     },
+     {
+      "name": "선택",
+      "type": "integer",
+      "description": "1=고름, 0=고르지 않음"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r05",
+   "path": "data/04_실천과제_선택.csv",
+   "description": "테이블 × 실천과제 7개 선택 여부",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "테이블번호",
+      "type": "string",
+      "description": "원탁 번호 T1~T12"
+     },
+     {
+      "name": "과제번호",
+      "type": "integer",
+      "description": "실천과제 번호 1~7"
+     },
+     {
+      "name": "실천과제",
+      "type": "string",
+      "description": "실천과제 이름"
+     },
+     {
+      "name": "영역",
+      "type": "string",
+      "description": "학교 / 지역 / 대학"
+     },
+     {
+      "name": "선택",
+      "type": "integer",
+      "description": "1=고름, 0=고르지 않음"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r06",
+   "path": "data/05_참여자_구성.csv",
+   "description": "테이블별 참여자 구분과 인원",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "테이블번호",
+      "type": "string",
+      "description": "원탁 번호 T1~T12"
+     },
+     {
+      "name": "참여자구분",
+      "type": "string",
+      "description": "참여자 구분"
+     },
+     {
+      "name": "인원",
+      "type": "integer",
+      "description": "명"
+     },
+     {
+      "name": "비고",
+      "type": "string",
+      "description": "덧붙이는 설명"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r07",
+   "path": "data/06_집계_요약.csv",
+   "description": "핵심가치·실천과제를 고른 테이블 수",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "구분",
+      "type": "string",
+      "description": "항목의 갈래"
+     },
+     {
+      "name": "순위",
+      "type": "integer",
+      "description": "같은 구분 안의 순위. 수가 같으면 같은 순위"
+     },
+     {
+      "name": "항목",
+      "type": "string",
+      "description": "핵심가치 또는 실천과제 이름"
+     },
+     {
+      "name": "뜻",
+      "type": "string",
+      "description": "토론 안내지와 구글폼 보기에 적힌 뜻"
+     },
+     {
+      "name": "고른테이블수",
+      "type": "integer",
+      "description": "그 항목을 고른 테이블 수"
+     },
+     {
+      "name": "전체테이블수",
+      "type": "integer",
+      "description": "제출한 테이블 수"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r08",
+   "path": "data/07_종합_정리.csv",
+   "description": "주제별 요약, 핵심가치 설명, 방향, 먼저 실천할 과제. 참여자가 직접 쓴 글이 아님",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "구분",
+      "type": "string",
+      "description": "항목의 갈래"
+     },
+     {
+      "name": "순서",
+      "type": "integer",
+      "description": "싣는 순서"
+     },
+     {
+      "name": "제목",
+      "type": "string",
+      "description": "제목"
+     },
+     {
+      "name": "내용",
+      "type": "string",
+      "description": "내용"
+     },
+     {
+      "name": "성격",
+      "type": "string",
+      "description": "해석 또는 제안"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r09",
+   "path": "data/08_공동_선언.csv",
+   "description": "B-ESD 공동 선언 전문과 5개 항",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "순서",
+      "type": "integer",
+      "description": "싣는 순서"
+     },
+     {
+      "name": "구분",
+      "type": "string",
+      "description": "항목의 갈래"
+     },
+     {
+      "name": "내용",
+      "type": "string",
+      "description": "내용"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r10",
+   "path": "data/09_발제_목록.csv",
+   "description": "발제 4편의 제목, 부제, 발제자",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "순서",
+      "type": "integer",
+      "description": "싣는 순서"
+     },
+     {
+      "name": "구분",
+      "type": "string",
+      "description": "항목의 갈래"
+     },
+     {
+      "name": "제목",
+      "type": "string",
+      "description": "제목"
+     },
+     {
+      "name": "부제",
+      "type": "string",
+      "description": "발제 부제. 없으면 빈칸"
+     },
+     {
+      "name": "발제자",
+      "type": "string",
+      "description": "발제자 이름"
+     },
+     {
+      "name": "소속_직위",
+      "type": "string",
+      "description": "발제 당시 소속과 직위"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "r11",
+   "path": "data/10_질문지_문항.csv",
+   "description": "토론 기록에 쓴 구글폼 문항과 보기",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "문항번호",
+      "type": "integer",
+      "description": "구글폼 문항 번호"
+     },
+     {
+      "name": "문항",
+      "type": "string",
+      "description": "문항 글"
+     },
+     {
+      "name": "응답방식",
+      "type": "string",
+      "description": "응답 방식"
+     },
+     {
+      "name": "필수",
+      "type": "string",
+      "description": "Y=필수, N=선택"
+     },
+     {
+      "name": "보기",
+      "type": "string",
+      "description": "고를 수 있는 보기"
+     }
+    ],
+    "missingValues": [
+     ""
+    ]
+   }
+  }
+ ]
+}
